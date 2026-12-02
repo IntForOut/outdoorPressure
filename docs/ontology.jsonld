@@ -103,6 +103,9 @@
   "@id" : "http://purl.org/dc/terms/description",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
+  "@id" : "http://purl.org/dc/terms/hasPart",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "http://purl.org/dc/terms/identifier",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
@@ -209,12 +212,6 @@
   "@id" : "http://purl.org/www.umr-lastig.fr/geodata#ScientificPaper",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
 }, {
-  "@id" : "http://purl.org/www.umr-lastig.fr/geodata#ScientificSurvey",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Observation"
-  } ]
-}, {
   "@id" : "http://purl.org/www.umr-lastig.fr/geodata#UserFeedback",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
 }, {
@@ -267,6 +264,9 @@
 }, {
   "@id" : "http://www.w3.org/2001/XMLSchema#gYearMonth",
   "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
+}, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#Concept",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
 }, {
   "@id" : "http://www.w3.org/2004/02/skos/core#member",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
@@ -498,18 +498,6 @@
     "@value" : "A set of routes issued from altituderando.com in 2025 in the Bauges area."
   } ]
 }, {
-  "@id" : "https://intforout.github.io/outdoorPressure#AnimalActivity",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Activity"
-  } ]
-}, {
-  "@id" : "https://intforout.github.io/outdoorPressure#AnimalLivingAroundHedgesLesBauges2020",
-  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
-  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#AnimalActivity"
-  } ]
-}, {
   "@id" : "https://intforout.github.io/outdoorPressure#BDTOPOSentiersBauges2025",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://purl.org/dc/elements/1.1/description" : [ {
@@ -699,12 +687,6 @@
     "@id" : "https://intforout.github.io/outdoorPressure#OVTracksMontBlancBauges2024"
   } ]
 }, {
-  "@id" : "https://intforout.github.io/outdoorPressure#Cycling",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#HumanActivity"
-  } ]
-}, {
   "@id" : "https://intforout.github.io/outdoorPressure#DataHumanChamoisEncounters",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://purl.org/dc/terms/creator" : [ {
@@ -891,23 +873,6 @@
     "@value" : "https://entrepot.recherche.data.gouv.fr/dataverse/intforout"
   } ]
 }, {
-  "@id" : "https://intforout.github.io/outdoorPressure#FastHiking",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "fr",
-    "@value" : "Le Fast hiking est une randonnée rapide qui se pratique à allure soutenue en toute autonomie sur un parcours présentant du dénivelé et/ou des difficultés techniques.\n\t        Il s’agit d’une discipline plus sportive et plus dynamique que la randonnée classique."
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
-    "@language" : "en",
-    "@value" : "Fast hiking"
-  }, {
-    "@language" : "fr",
-    "@value" : "Fast hiking"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Hiking"
-  } ]
-}, {
   "@id" : "https://intforout.github.io/outdoorPressure#Footprint2graph",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://purl.org/dc/terms/contributor" : [ {
@@ -956,9 +921,12 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#TerritoryHedges"
-  } ],
-  "https://intforout.github.io/outdoorPressure#affords" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#AnimalLivingAroundHedgesLesBauges2020"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#Hedge",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#HedgesLesBauges2020",
@@ -988,27 +956,10 @@
     "@id" : "https://intforout.github.io/outdoorPressure#HikingInBoisdeVincennes"
   } ]
 }, {
-  "@id" : "https://intforout.github.io/outdoorPressure#Hiking",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "fr",
-    "@value" : "activité de plein air consistant à se promener de façon ludique ou sportive"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
-    "@language" : "en",
-    "@value" : "Hiking"
-  }, {
-    "@language" : "fr",
-    "@value" : "Randonnée pédestre"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#HumanActivity"
-  } ]
-}, {
   "@id" : "https://intforout.github.io/outdoorPressure#HikingInBoisdeVincennes",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Hiking"
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryPopulation"
   } ],
   "https://intforout.github.io/outdoorPressure#hasSTFootprint" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#TestAreaBoisVincennes"
@@ -1017,21 +968,17 @@
   "@id" : "https://intforout.github.io/outdoorPressure#HikingInChamonix",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Hiking"
+    "@id" : "https://intforout.github.io/outdoorPressure#HumanActivity"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#HikingInLesBauges",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Hiking"
+    "@id" : "https://intforout.github.io/outdoorPressure#HumanActivity"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#HumanActivity",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "en",
-    "@value" : "Human activity taking place outdoor"
-  } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#Activity"
   } ]
@@ -1072,10 +1019,20 @@
     "@id" : "https://intforout.github.io/outdoorPressure#HumanActivity"
   } ]
 }, {
+  "@id" : "https://intforout.github.io/outdoorPressure#HumanOutdoorActivity",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+}, {
   "@id" : "https://intforout.github.io/outdoorPressure#HumanWildlifeEncounters",
-  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual", "http://www.w3.org/2004/02/skos/core#Concept" ],
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "\" Areas where humans are close enough in space and time to likely disturb animals\", after https://doi.org/10.5194/agile-giss-7-2-2026"
+    "@language" : "en",
+    "@value" : "\" Areas where humans are close enough in space and time to likely disturb animals\", after https://doi.org/10.5194/agile-giss-7-2-2026. It consists more precisely in an area occupied by a human and an area occupied by animals such as encounters of animals and human happen."
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#INTFOROUT-ETLProcess",
@@ -1186,7 +1143,7 @@
     "@id" : "https://intforout.github.io/outdoorPressure#RNCFSBauges"
   } ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#MassifMontagneux"
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryMountains"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "fr",
@@ -1203,7 +1160,7 @@
     "@id" : "https://intforout.github.io/outdoorPressure#ZoneEtudeIntForOutMont-Blanc"
   } ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#MassifMontagneux"
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryMountains"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "fr",
@@ -1212,23 +1169,6 @@
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "fr",
     "@value" : "Massif du Mont-Blanc"
-  } ]
-}, {
-  "@id" : "https://intforout.github.io/outdoorPressure#MassifMontagneux",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "fr",
-    "@value" : "une montagne ou un massif de manière globale et non un sommet en particulier"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
-    "@language" : "fr",
-    "@value" : "Massif montagneux"
-  }, {
-    "@language" : "en",
-    "@value" : "Mountain Massif"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#MergedTracksVincennes2024",
@@ -1567,21 +1507,11 @@
     "@id" : "http://purl.org/www.umr-lastig.fr/geodata#ScientificPaper"
   } ]
 }, {
-  "@id" : "https://intforout.github.io/outdoorPressure#Population",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "en",
-    "@value" : "Ensemble of individuals of a species in an land entity."
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#seeAlso" : [ {
-    "@value" : "http://www.wikidata.org/entity/Q2625603"
-  } ]
-}, {
   "@id" : "https://intforout.github.io/outdoorPressure#PopulationFootprint",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "The footprint of a population is the agregation of the footprint of its individual, understood both as the specific traces they left on the different places they went through and were active in. Traces should be understood as impacts on land entities and are a complex notion to approach. We represent them as land entities themselves for the sake of simplicity and because ecological footprint is often represented that way.\nFor example the footprint of a population of hikers is represented as their agregated trajectory. More concretely, it is a network defined by:\n        • a topology graph G (V, E) : a set of vertices V and a set of edges E, E ⊆ V x V non oriented\n        • a geometry associated with each edge e ∈ E, defined as a sequence of vertices (x,y,z), representing the common path followed by all individual sample trajectories (i.e., aggregated trajectories) of the population."
+    "@value" : "The footprint of a population is the set of trajectories of its individuals during their outdoor mobility. It can be represented at different levels of details. For example rather than representing the footprint of a population of hikers in a given territory through all their trajectories, it can be useful to represent it with :\n        • a topology graph G (V, E) : a set of vertices V and a set of edges E, E ⊆ V x V non oriented\n        • a geometry associated with each edge e ∈ E, defined as a sequence of vertices (x,y,z), representing the common path followed by all individual sample trajectories (i.e., aggregated trajectories) of the population."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
@@ -1661,7 +1591,10 @@
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#ProtectedArea",
-  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual", "http://www.w3.org/2004/02/skos/core#Concept" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#QualityOfOVRecreationalUserMapService",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
@@ -1733,19 +1666,6 @@
   } ],
   "http://www.w3.org/ns/dcat#distribution" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#refugesinfo-points-geojson"
-  } ]
-}, {
-  "@id" : "https://intforout.github.io/outdoorPressure#ResilientRoute",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "en",
-    "@value" : "A resilient itinerary is a route that minimizes its environmental impact, exerting no pressure on wildlife or vegetation."
-  }, {
-    "@language" : "fr",
-    "@value" : "Un itinéraire résilient est un itinéraire qui n exerce pas de pression sur la faune et la flore."
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Routes"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#ReviewExtractionVegetationDepuisLidarHD",
@@ -1837,17 +1757,16 @@
     "@value" : "An interesting paper which can be used as baseline for comparison in IntForOut project"
   } ]
 }, {
-  "@id" : "https://intforout.github.io/outdoorPressure#Routes",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "en",
-    "@value" : "A route represents a path to follow, which may rely (or not) on a physical support such as a road network (Teulade-Denantes et al., 2015). It is characterized by an origin, a destination, a set of waypoints, and a descriptive element."
-  }, {
-    "@language" : "fr",
-    "@value" : "Un itinéraire représente un trajet à suivre qui s appuie (ou non) sur un support physique défini par un réseau routier (Teulade-Denantes et al., 2015). Il est caractérisé par une origine, une destination, un ensemble de points de passage et une description."
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
+  "@id" : "https://intforout.github.io/outdoorPressure#Road",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#Route",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#SIGSPATIAL24VanDammeEtAl2024",
@@ -1868,7 +1787,10 @@
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#SensitiveArea",
-  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual", "http://www.w3.org/2004/02/skos/core#Concept" ],
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "fr",
     "@value" : "Zone naturelle sensible où l'environnement est vulnérable à certaines activités humaines. Créé en 2018 et imaginé par la Ligue de Protection des Oiseaux Isère, introduit dans les api des services des parcs régionaux et nationaux. Ce concept permet d'introduire les zones réglementaires et les zones sensibles, de renseigner les zones d’arrêtés de protection du biotope : emplacement, période de régulation, description associée, espèce, typologie de pratique, etc.."
@@ -1899,9 +1821,12 @@
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#SharedZone",
-  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual", "http://www.w3.org/2004/02/skos/core#Concept" ],
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@value" : "A specific zone which is used simultaneously by creatures from different species. An important property is the threshold of simultaneity, in terms of spatial and temporal distance between effective usages by indivudals. Another property is the description of conditions under which the zone is the place for harmonious land sharing situations or for land use conflicts."
+    "@value" : "A specific zone which is used simultaneously by creatures from different species. Important properties are : 1) the threshold of simultaneity, in terms of spatial and temporal distance between effective usages by indivudals, 2) the spatial distribution of creatures within the zone, which may not be fully occupied by all creatures, 3) the description of conditions under which the zone is the place for harmonious land sharing situations or for land use conflicts."
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#SkiLiftCountersMontBlanc2008To2024",
@@ -2021,13 +1946,9 @@
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#StudyArea",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "en",
-    "@value" : "Study area defined within a specific project"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#TechnicalDocument",
@@ -2048,11 +1969,37 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "All SpatialThings, of the specific type indicated in the properties entityType, fully or partially located in given territory and a given time period."
+    "@value" : "All SpatialThings fully or partially located in given territory, and possibly within a given time period. Subclasses are introduced to specialize it after the type of SpatialThing, e.g. TerritoryRoads, territoryMountains, because it is a wide spread modeling approach in cartography and geographical information systems."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://www.w3.org/2002/07/owl#Thing"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#TerritoryHedges",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#TerritoryMountains",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Mountains within a given territory. Can be used to describe mountain ranges when considering that the territory is delimited by this very range. e.g. \"Massif des Bauges\""
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#TerritoryPopulation",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Ensemble of individuals of a species in an land entity."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#seeAlso" : [ {
+    "@value" : "http://www.wikidata.org/entity/Q2625603"
+  } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
   } ]
@@ -2062,6 +2009,32 @@
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "fr",
     "@value" : "Une Aire Protégée est, selon la définition de l'Union internationale pour la conservation de la nature (UICN), « un espace géographique clairement défini, reconnu, consacré et géré, par tout moyen efficace, juridique ou autre, afin d'assurer à long terme la conservation de la nature, des services écosystémiques et des valeurs culturelles qui lui sont associés ». "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#TerritoryResilientRoute",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A resilient itinerary is a route that minimizes its environmental impact, exerting no pressure on wildlife or vegetation."
+  }, {
+    "@language" : "fr",
+    "@value" : "Un itinéraire résilient est un itinéraire qui n exerce pas de pression sur la faune et la flore."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryRoutes"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#TerritoryRoutes",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A route represents a path to follow, which may rely (or not) on a physical support such as a road network (Teulade-Denantes et al., 2015). It is characterized by an origin, a destination, a set of waypoints, and a descriptive element."
+  }, {
+    "@language" : "fr",
+    "@value" : "Un itinéraire représente un trajet à suivre qui s appuie (ou non) sur un support physique défini par un réseau routier (Teulade-Denantes et al., 2015). Il est caractérisé par une origine, une destination, un ensemble de points de passage et une description."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
@@ -2079,7 +2052,23 @@
     "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
   } ]
 }, {
+  "@id" : "https://intforout.github.io/outdoorPressure#TerritoryStudyAreas",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Study area defined within a specific project"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
+  } ]
+}, {
   "@id" : "https://intforout.github.io/outdoorPressure#TerritoryTrails",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#TerritoryWildlifeQuietAreas",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
@@ -2088,7 +2077,7 @@
   "@id" : "https://intforout.github.io/outdoorPressure#TestAreaBoisVincennes",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#StudyArea"
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryStudyAreas"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -2192,6 +2181,18 @@
     "@value" : "tracks_multi_sensors_vincennes_forest.gpkg"
   } ]
 }, {
+  "@id" : "https://intforout.github.io/outdoorPressure#Trail",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+}, {
+  "@id" : "https://intforout.github.io/outdoorPressure#Trajectory",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ]
+}, {
   "@id" : "https://intforout.github.io/outdoorPressure#VenterEtAl.BiasActivityDataFromStrava.2022.LandUrbanPlan",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://purl.org/dc/elements/1.1/description" : [ {
@@ -2238,16 +2239,13 @@
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#WildlifeQuietArea",
-  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual", "http://www.w3.org/2004/02/skos/core#Concept" ],
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
+  } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "fr",
     "@value" : "Le terme « zone de quiétude » définit un territoire, volontairement aménagé ou réglementé, qui vise à limiter les dérangements humains sur la faune sauvage. Ces zones offrent un refuge aux espèces sensibles, notamment en période critique comme la reproduction, l’hivernage ou l’élevage des jeunes. En réduisant les perturbations liées aux activités humaines (promenades, sports de nature, circulation…), elles favorisent le maintien de comportements naturels et contribuent à la préservation de la biodiversité. Cependant, des sentiers spécialement balisés sont ouverts au public durant ces période et ont été étudiés pour limiter le dérangement et permettent ainsi de concilier les activités de loisirs et la préservation de la faune."
-  } ]
-}, {
-  "@id" : "https://intforout.github.io/outdoorPressure#WildlifeQuietAreas",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
   } ]
 }, {
   "@id" : "https://intforout.github.io/outdoorPressure#ZoneEtudeIntForOutBauges",
@@ -2256,7 +2254,7 @@
     "@id" : "https://intforout.github.io/outdoorPressure#RNCFSBauges"
   } ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#StudyArea"
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryStudyAreas"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Zone d étude IntForOut dans le Massif des Bauges"
@@ -2268,7 +2266,7 @@
     "@id" : "https://intforout.github.io/outdoorPressure#MassifDuMont-Blanc"
   } ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#StudyArea"
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryStudyAreas"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@value" : "Zone d étude IntForOut dans la Massif du Mont-Blanc"
@@ -2383,6 +2381,15 @@
     "@id" : "http://www.w3.org/2004/02/skos/core#Concept"
   } ]
 }, {
+  "@id" : "https://intforout.github.io/outdoorPressure#hasFootprint",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryPopulation"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "https://intforout.github.io/outdoorPressure#PopulationFootprint"
+  } ]
+}, {
   "@id" : "https://intforout.github.io/outdoorPressure#hasSTFootprint",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
@@ -2395,7 +2402,7 @@
   "@id" : "https://intforout.github.io/outdoorPressure#locatedIn",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "https://intforout.github.io/outdoorPressure#Population"
+    "@id" : "https://intforout.github.io/outdoorPressure#TerritoryPopulation"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "https://intforout.github.io/outdoorPressure#TerritoryEntities"
